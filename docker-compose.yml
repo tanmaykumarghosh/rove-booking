@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: rove-postgres
+    environment:
+      POSTGRES_USER: rove
+      POSTGRES_PASSWORD: rove_local_dev
+      POSTGRES_DB: rove
+    ports:
+      - "127.0.0.1:5455:5432"
+    volumes:
+      - rove-pgdata:/var/lib/postgresql/data
+      - ./backend/db/init-test-db.sql:/docker-entrypoint-initdb.d/10-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rove -d rove"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  rove-pgdata:

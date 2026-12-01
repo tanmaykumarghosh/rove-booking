@@ -1,0 +1,18 @@
+/* v1 — a faithful reproduction of the ORIGINAL form, kept for before/after comparison.
+   Its problems are intentional; do not "fix" them here. */
+.compare { background: #1a1d1b; color: #f5f1ea; font: 14px/1.4 system-ui, sans-serif; padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; }
+.compare a { color: #9fe0c4; }
+.page { background: #e9e9e9; min-height: 100vh; padding: 20px 8px; font: 13px Arial, Helvetica, sans-serif; color: #333; }
+.box { max-width: 620px; margin: 0 auto; background: #fff; border: 1px solid #bbb; }
+.title { background: #3a5f8a; color: #fff; padding: 8px 12px; font-size: 15px; font-weight: bold; margin: 0; }
+.body { padding: 14px; }
+.intro { color: #777; font-size: 11px; margin: 0 0 12px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+.row label { width: 150px; font-weight: bold; color: #999; }
+.row input, .row select, .row textarea { flex: 1; min-width: 180px; padding: 3px; border: 1px solid #aaa; font: inherit; color: #555; outline: none; }
+.row textarea { height: 60px; }
+.req { color: red; }
+.submit { margin-top: 10px; background: #ddd; border: 1px solid #999; padding: 4px 18px; font: inherit; cursor: pointer; }
+.msg { margin-top: 12px; padding: 8px; background: #ffffe0; border: 1px solid #e6db55; color: #555; }
+.err { margin-top: 12px; color: red; }
+.fine { font-size: 10px; color: #aaa; margin-top: 16px; }
