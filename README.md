@@ -40,6 +40,25 @@ npm run dev                   # http://localhost:3000  (proxies /api/* to the AP
 | `npm run setup` | Apply the schema, then seed. Re-running it is safe and won't add duplicate slots. |
 | `npm run db:reset` | Drop everything and reseed six fresh appointments over the **next** three days |
 | `npm test` | Automated tests against a real Postgres (`rove_test` DB) |
+| `npm run verify:live` | With the API running: fire real simultaneous and retried requests, check the DB, then clean up |
+
+### How to check it's working
+
+**Backend**
+1. `curl http://127.0.0.1:4000/health` → `{"ok":true}`
+2. `curl http://127.0.0.1:4000/slots` → six appointments with `"available": true`
+3. `npm test` → `Tests: 10 passed`
+4. `npm run verify:live` (API running) → `RESULT: ALL CHECKS PASSED`
+
+**Frontend** (open http://localhost:3000; use DevTools → device toolbar at 375 px for phone width)
+1. `/`: press **Confirm booking** with nothing filled in. An error summary appears with links to each field.
+2. Choose a service and a time, then enter a name and email. Press **Confirm booking**, and you land on `/b/<token>` showing **Confirmed**.
+3. Reload that page. The booking is still there (it comes from the database).
+4. Press **Cancel this booking**, then **Yes, cancel it**. The page shows **Cancelled**. Back on `/`, the time is open again.
+5. Conflict: fill in the form, then book the same time in a second tab. Press Confirm in the first tab. You get "just booked by someone else", your details are kept, and nearby times are offered.
+6. `/legacy`: the old form, for comparison.
+
+The full evidence for the race and retry checks is in **[docs/VERIFICATION.md](docs/VERIFICATION.md)**.
 
 Seeded appointments are relative to "today". If you come back to the demo later and every time is in the past, run `npm run db:reset`.
 
