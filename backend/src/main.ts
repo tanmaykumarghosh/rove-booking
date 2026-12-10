@@ -9,7 +9,10 @@ async function bootstrap() {
   const app = configureApp(await NestFactory.create(AppModule, { logger: ['log', 'warn', 'error'] }));
   app.enableShutdownHooks();
   const port = Number(process.env.PORT ?? 4000);
-  await app.listen(port, '127.0.0.1');
-  Logger.log(`ROVE booking API listening on http://127.0.0.1:${port}`, 'Bootstrap');
+  const host = process.env.HOST ?? '0.0.0.0';
+
+  await app.listen(port, host);
+
+  Logger.log(`ROVE booking API listening on http://${host}:${port}`, 'Bootstrap');
 }
 bootstrap();

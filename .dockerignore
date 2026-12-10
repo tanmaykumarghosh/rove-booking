@@ -1,0 +1,12 @@
+.git
+.github
+**/node_modules
+**/.next
+**/dist
+**/.env
+**/.env.*
+.env.production
+documents
+documents/
+*.mp4
+*.pdf

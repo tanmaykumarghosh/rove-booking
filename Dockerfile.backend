@@ -1,0 +1,37 @@
+FROM node:22-bookworm-slim AS build
+
+WORKDIR /app/backend
+
+COPY backend/package.json backend/package-lock.json ./
+RUN npm ci
+
+COPY backend/ ./
+RUN npm run build
+
+
+FROM node:22-bookworm-slim AS production-deps
+
+WORKDIR /app/backend
+
+COPY backend/package.json backend/package-lock.json ./
+RUN npm ci --omit=dev
+
+
+FROM node:22-bookworm-slim AS runner
+
+WORKDIR /app/backend
+
+ENV NODE_ENV=production
+ENV PORT=4000
+ENV HOST=0.0.0.0
+
+COPY --from=production-deps /app/backend/node_modules ./node_modules
+COPY --from=build /app/backend/dist ./dist
+COPY backend/db ./db
+COPY backend/scripts/migrate-prod.cjs ./scripts/migrate-prod.cjs
+
+USER node
+
+EXPOSE 4000
+
+CMD ["node", "dist/main.js"]
