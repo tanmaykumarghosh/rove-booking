@@ -64,7 +64,6 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           fingerprint: ${{ secrets.EC2_FINGERPRINT }}
           envs: IMAGE_TAG,GHCR_USERNAME,GHCR_READ_TOKEN
-          script_stop: true
           script: |
             set -eu
             cd /opt/rove-booking
