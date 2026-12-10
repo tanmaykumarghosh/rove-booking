@@ -9,7 +9,7 @@ export default function Home() {
       <SiteHeader />
       <main>
         <section className="wrap hero">
-          <h1>Book a repair diagnosis <em>in under a minute.</em></h1>
+          <h1>Book a repair diagnosis <em>in under a minute test.</em></h1>
           <p>Pick your device and an open time, and you&rsquo;re booked. You&rsquo;ll see the price before anything else, and you only give your details at the end.</p>
           <ul className="hero__facts">
             <li><I.Clock size={14} /> 30-minute appointment</li>
